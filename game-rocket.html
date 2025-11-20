@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Танюхин Максим ССА-413">
+    <title>Запуск ракеты - Космические Приключения</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --space-blue: #0a0e29;
+            --deep-space: #050823;
+            --nebula-purple: #6a11cb;
+            --cosmic-pink: #fc466b;
+            --star-yellow: #ffd700;
+            --planet-orange: #ff6b35;
+            --alien-green: #00ff88;
+            --comet-cyan: #00ffff;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: 
+                linear-gradient(to bottom, 
+                    rgba(10, 14, 41, 0.9) 0%,
+                    rgba(10, 14, 41, 0.7) 30%,
+                    rgba(10, 14, 41, 0.4) 70%,
+                    transparent 100%),
+                url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--white);
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .space-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .space-nav {
+            background: rgba(10, 14, 41, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 15px 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            display: block;
+        }
+
+        .nav-menu a:hover {
+            background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(252, 70, 107, 0.4);
+        }
+
+        .space-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink));
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(252, 70, 107, 0.4);
+            margin: 10px;
+            font-family: inherit;
+        }
+
+        .space-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(252, 70, 107, 0.6);
+            background: linear-gradient(45deg, var(--cosmic-pink), var(--nebula-purple));
+        }
+
+        .space-btn-secondary {
+            background: linear-gradient(45deg, var(--alien-green), var(--comet-cyan));
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .space-btn-secondary:hover {
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.6);
+        }
+
+        .content-section {
+            background: rgba(10, 14, 41, 0.8);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, var(--star-yellow), var(--planet-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        /* Стили для игры с ракетой */
+        .rocket-game-container {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .launch-pad {
+            height: 400px;
+            background: linear-gradient(to top, #1a1a2e, #16213e);
+            border-radius: 20px 20px 0 0;
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.5);
+        }
+
+        .rocket {
+            position: absolute;
+            bottom: 50px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 4em;
+            transition: all 2s cubic-bezier(0.34, 1.56, 0.64, 1);
+            z-index: 10;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+        }
+
+        .fuel-gauge {
+            width: 100%;
+            height: 30px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            margin: 20px 0;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .fuel-level {
+            height: 100%;
+            background: linear-gradient(90deg, var(--alien-green), var(--comet-cyan));
+            width: 100%;
+            transition: width 0.3s ease;
+            border-radius: 13px;
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .control-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2em;
+            font-weight: 600;
+            color: var(--white);
+        }
+
+        .control-btn:hover:not(:disabled) {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .control-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        .control-btn.active {
+            background: linear-gradient(45deg, var(--alien-green), var(--comet-cyan));
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.5);
+        }
+
+        .game-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .stat-value {
+            font-size: 2em;
+            font-weight: bold;
+            margin: 10px 0;
+        }
+
+        .altitude {
+            color: var(--comet-cyan);
+        }
+
+        .speed {
+            color: var(--star-yellow);
+        }
+
+        .fuel {
+            color: var(--alien-green);
+        }
+
+        .message {
+            font-size: 1.3em;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--alien-green);
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .message.success {
+            border-left-color: var(--alien-green);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .message.error {
+            border-left-color: var(--cosmic-pink);
+            background: rgba(252, 70, 107, 0.1);
+        }
+
+        .flame {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 3em;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 5;
+        }
+
+        .flame.active {
+            opacity: 1;
+            animation: flame 0.3s infinite alternate;
+        }
+
+        @keyframes flame {
+            from { 
+                transform: translateX(-50%) scale(1); 
+                filter: hue-rotate(0deg);
+            }
+            to { 
+                transform: translateX(-50%) scale(1.2); 
+                filter: hue-rotate(30deg);
+            }
+        }
+
+        .planet-target {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            font-size: 2.5em;
+            opacity: 0.8;
+            filter: drop-shadow(0 0 10px rgba(255, 215, 0, 0.5));
+        }
+
+        .cloud {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateX(-100px); }
+            100% { transform: translateX(calc(100vw + 100px)); }
+        }
+
+        .particle {
+            position: absolute;
+            background: var(--star-yellow);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: particle 1s ease-out forwards;
+        }
+
+        @keyframes particle {
+            0% {
+                transform: translate(0, 0) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(var(--tx), var(--ty)) scale(0);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .game-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .rocket {
+                font-size: 3em;
+            }
+            
+            .launch-pad {
+                height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="space-container">
+        <nav class="space-nav">
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="planets.html">Планеты</a></li>
+                <li><a href="game-planets.html">Игра: Угадай планету</a></li>
+                <li><a href="game-rocket.html" style="background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink));">Игра: Запуск ракеты</a></li>
+            </ul>
+        </nav>
+
+        <section class="content-section">
+            <h1 class="section-title">🚀 ЗАПУСК РАКЕТЫ</h1>
+            
+            <div class="rocket-game-container">
+                <div class="game-stats">
+                    <div class="stat">
+                        <div>Высота</div>
+                        <div class="stat-value altitude" id="altitude">0 км</div>
+                    </div>
+                    <div class="stat">
+                        <div>Скорость</div>
+                        <div class="stat-value speed" id="speed">0.0 км/с</div>
+                    </div>
+                    <div class="stat">
+                        <div>Топливо</div>
+                        <div class="stat-value fuel" id="fuel">100%</div>
+                    </div>
+                </div>
+
+                <div class="fuel-gauge">
+                    <div class="fuel-level" id="fuelLevel"></div>
+                </div>
+
+                <div id="gameMessage" class="message">
+                    Готов к запуску! Используй управление для полета ракеты.
+                </div>
+
+                <div class="launch-pad" id="launchPad">
+                    <div class="planet-target" id="target">🎯 350 км</div>
+                    <div class="rocket" id="rocket">🚀</div>
+                    <div class="flame" id="flame">🔥</div>
+                </div>
+
+                <div class="controls">
+                    <button class="control-btn" onclick="launchRocket()" id="launchBtn">🔄 Запуск</button>
+                    <button class="control-btn" onclick="boostRocket()" id="boostBtn" disabled>⚡ Ускорение</button>
+                    <button class="control-btn" onclick="stabilizeRocket()" id="stabilizeBtn" disabled>🎯 Стабилизация</button>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <button class="space-btn space-btn-secondary" onclick="resetGame()">Новая миссия 🚀</button>
+                    <button class="space-btn" onclick="showInstructions()">Инструкции 📖</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <script>
+        // Переменные игры
+        let altitude = 0;
+        let speed = 0;
+        let fuel = 100;
+        let isLaunched = false;
+        let isBoostActive = false;
+        let gameInterval;
+        let targetAltitude = 350 + Math.floor(Math.random() * 150); // Случайная цель 350-500 км
+        let missionSuccess = false;
+        let particles = [];
+
+        // Инициализация игры
+        function initGame() {
+            // Устанавливаем цель
+            document.getElementById('target').textContent = '🎯 ' + targetAltitude + ' км';
+            createStars();
+            createClouds();
+        }
+
+        // Запуск ракеты
+        function launchRocket() {
+            if (!isLaunched && fuel > 0) {
+                isLaunched = true;
+                document.getElementById('launchBtn').disabled = true;
+                document.getElementById('boostBtn').disabled = false;
+                document.getElementById('stabilizeBtn').disabled = false;
+                document.getElementById('flame').classList.add('active');
+                
+                document.getElementById('gameMessage').textContent = 'Запуск! Ракета набирает высоту...';
+                document.getElementById('gameMessage').className = 'message';
+                
+                // Создаем частицы при запуске
+                createLaunchParticles();
+                
+                // Запускаем игровой цикл
+                gameInterval = setInterval(updateGame, 100);
+            }
+        }
+
+        // Ускорение
+        function boostRocket() {
+            if (isLaunched && fuel >= 5 && !missionSuccess) {
+                isBoostActive = true;
+                document.getElementById('boostBtn').classList.add('active');
+                setTimeout(() => { 
+                    isBoostActive = false; 
+                    document.getElementById('boostBtn').classList.remove('active');
+                }, 2000); // Ускорение на 2 секунды
+                fuel -= 5;
+                updateFuel();
+                
+                // Создаем частицы ускорения
+                createBoostParticles();
+            }
+        }
+
+        // Стабилизация
+        function stabilizeRocket() {
+            if (isLaunched && fuel >= 3 && !missionSuccess) {
+                speed = Math.max(0.1, speed * 0.7); // Уменьшаем скорость на 30%
+                fuel -= 3;
+                updateFuel();
+                document.getElementById('gameMessage').textContent = 'Стабилизация... Скорость уменьшена.';
+                document.getElementById('stabilizeBtn').classList.add('active');
+                setTimeout(() => {
+                    document.getElementById('stabilizeBtn').classList.remove('active');
+                }, 1000);
+            }
+        }
+
+        // Обновление игры
+        function updateGame() {
+            if (!isLaunched || missionSuccess) return;
+
+            // Обновляем скорость и высоту
+            if (isBoostActive && fuel > 0) {
+                speed += 0.2;
+                fuel -= 0.3;
+            } else {
+                speed = Math.max(0.05, speed - 0.02); // Постепенное замедление
+            }
+
+            altitude += speed;
+            
+            // Обновляем отображение
+            updateDisplay();
+
+            // Проверяем условия окончания игры
+            if (fuel <= 0) {
+                endGame('❌ Топливо закончилось! Ракета не достигла орбиты.');
+            } else if (altitude >= targetAltitude) {
+                missionSuccess = true;
+                endGame('🎉 Поздравляем! Ракета успешно вышла на орбиту! Высота: ' + Math.round(altitude) + ' км');
+            } else if (speed <= 0.05 && altitude > 50) {
+                endGame('❌ Скорость слишком мала! Ракета не может преодолеть гравитацию.');
+            } else if (speed > 2.0) {
+                endGame('💥 Слишком высокая скорость! Ракета перегружена и разрушилась.');
+            }
+        }
+
+        // Обновление отображения
+        function updateDisplay() {
+            document.getElementById('altitude').textContent = Math.round(altitude) + ' км';
+            document.getElementById('speed').textContent = speed.toFixed(1) + ' км/с';
+            document.getElementById('fuel').textContent = Math.round(fuel) + '%';
+            
+            // Обновляем уровень топлива
+            document.getElementById('fuelLevel').style.width = fuel + '%';
+            
+            // Обновляем позицию ракеты
+            const rocket = document.getElementById('rocket');
+            const launchPad = document.querySelector('.launch-pad');
+            const maxHeight = launchPad.offsetHeight - 100;
+            const rocketPosition = Math.min((altitude / targetAltitude) * maxHeight, maxHeight);
+            
+            rocket.style.bottom = (50 + rocketPosition) + 'px';
+            
+            // Добавляем наклон при ускорении
+            if (isBoostActive) {
+                rocket.style.transform = 'translateX(-50%) rotate(-5deg)';
+            } else {
+                rocket.style.transform = 'translateX(-50%)';
+            }
+        }
+
+        // Обновление топлива
+        function updateFuel() {
+            document.getElementById('fuel').textContent = Math.round(fuel) + '%';
+            document.getElementById('fuelLevel').style.width = fuel + '%';
+            
+            if (fuel < 20) {
+                document.getElementById('fuelLevel').style.background = 'linear-gradient(90deg, #ff4757, #ff3838)';
+                document.getElementById('fuel').style.color = '#ff4757';
+            } else if (fuel < 50) {
+                document.getElementById('fuelLevel').style.background = 'linear-gradient(90deg, #ffa502, #ff7f50)';
+                document.getElementById('fuel').style.color = '#ffa502';
+            } else {
+                document.getElementById('fuelLevel').style.background = 'linear-gradient(90deg, var(--alien-green), var(--comet-cyan))';
+                document.getElementById('fuel').style.color = 'var(--alien-green)';
+            }
+        }
+
+        // Конец игры
+        function endGame(message) {
+            clearInterval(gameInterval);
+            document.getElementById('gameMessage').textContent = message;
+            document.getElementById('flame').classList.remove('active');
+            
+            // Отключаем кнопки управления
+            document.getElementById('boostBtn').disabled = true;
+            document.getElementById('stabilizeBtn').disabled = true;
+            
+            if (missionSuccess) {
+                document.getElementById('gameMessage').className = 'message success';
+                // Показываем анимацию успеха
+                const rocket = document.getElementById('rocket');
+                rocket.style.transition = 'all 3s ease-in-out';
+                rocket.style.transform = 'translateX(-50%) rotate(360deg)';
+                createSuccessParticles();
+            } else {
+                document.getElementById('gameMessage').className = 'message error';
+                // Анимация падения
+                const rocket = document.getElementById('rocket');
+                rocket.style.transition = 'all 2s ease-in';
+                rocket.style.bottom = '50px';
+                rocket.style.transform = 'translateX(-50%) rotate(-90deg)';
+                createExplosionParticles();
+            }
+        }
+
+        // Сброс игры
+        function resetGame() {
+            clearInterval(gameInterval);
+            
+            altitude = 0;
+            speed = 0;
+            fuel = 100;
+            isLaunched = false;
+            isBoostActive = false;
+            missionSuccess = false;
+            targetAltitude = 350 + Math.floor(Math.random() * 150);
+            
+            // Сбрасываем отображение
+            document.getElementById('altitude').textContent = '0 км';
+            document.getElementById('speed').textContent = '0.0 км/с';
+            document.getElementById('fuel').textContent = '100%';
+            document.getElementById('fuelLevel').style.width = '100%';
+            document.getElementById('fuelLevel').style.background = 'linear-gradient(90deg, var(--alien-green), var(--comet-cyan))';
+            document.getElementById('fuel').style.color = 'var(--alien-green)';
+            
+            // Сбрасываем ракету
+            const rocket = document.getElementById('rocket');
+            rocket.style.bottom = '50px';
+            rocket.style.transform = 'translateX(-50%)';
+            rocket.style.transition = 'all 0.5s ease';
+            
+            // Включаем кнопки
+            document.getElementById('launchBtn').disabled = false;
+            document.getElementById('boostBtn').disabled = true;
+            document.getElementById('stabilizeBtn').disabled = true;
+            
+            document.getElementById('flame').classList.remove('active');
+            document.getElementById('gameMessage').textContent = 'Готов к запуску! Используй управление для полета ракеты.';
+            document.getElementById('gameMessage').className = 'message';
+            
+            // Обновляем цель
+            document.getElementById('target').textContent = '🎯 ' + targetAltitude + ' км';
+        }
+
+        // Показать инструкции
+        function showInstructions() {
+            alert(`🎮 ИНСТРУКЦИЯ ПО ЗАПУСКУ РАКЕТЫ:
+
+🚀 ЗАПУСК - Начинает полет ракеты
+⚡ УСКОРЕНИЕ - Увеличивает скорость (расходует 5% топлива)
+🎯 СТАБИЛИЗАЦИЯ - Уменьшает скорость (расходует 3% топлива)
+
+ЦЕЛЬ: Достигнуть высоты ${targetAltitude} км
+СЛЕДИ ЗА: 
+- Высотой и скоростью
+- Уровнем топлива
+- Не дай скорости упасть до нуля!
+- Не превышай скорость 2.0 км/с
+
+💡 СОВЕТЫ:
+- Используй ускорение для набора скорости
+- Стабилизируй полет перед достижением цели
+- Следи за топливом!
+
+Удачи, космонавт! 🚀`);
+        }
+
+        // Создание звездного фона
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 150;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const size = Math.random() * 2 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = 2 + Math.random() * 3;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${posX}%`;
+                star.style.top = `${posY}%`;
+                star.style.animationDelay = `${delay}s`;
+                star.style.animationDuration = `${duration}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // Создание облаков
+        function createClouds() {
+            const launchPad = document.getElementById('launchPad');
+            for (let i = 0; i < 5; i++) {
+                const cloud = document.createElement('div');
+                cloud.className = 'cloud';
+                cloud.style.width = `${Math.random() * 60 + 30}px`;
+                cloud.style.height = `${Math.random() * 40 + 20}px`;
+                cloud.style.top = `${Math.random() * 100}%`;
+                cloud.style.left = `${Math.random() * 100}%`;
+                cloud.style.animationDelay = `${Math.random() * 20}s`;
+                launchPad.appendChild(cloud);
+            }
+        }
+
+        // Создание частиц при запуске
+        function createLaunchParticles() {
+            const rocket = document.getElementById('rocket');
+            const rect = rocket.getBoundingClientRect();
+            
+            for (let i = 0; i < 20; i++) {
+                createParticle(
+                    rect.left + rect.width / 2,
+                    rect.bottom,
+                    Math.random() * 4 - 2,
+                    Math.random() * 5 + 2,
+                    '#ff6b35'
+                );
+            }
+        }
+
+        // Создание частиц при ускорении
+        function createBoostParticles() {
+            const rocket = document.getElementById('rocket');
+            const rect = rocket.getBoundingClientRect();
+            
+            for (let i = 0; i < 10; i++) {
+                createParticle(
+                    rect.left + rect.width / 2,
+                    rect.bottom,
+                    Math.random() * 6 - 3,
+                    Math.random() * 8 + 4,
+                    '#ffd700'
+                );
+            }
+        }
+
+        // Создание частиц успеха
+        function createSuccessParticles() {
+            const rocket = document.getElementById('rocket');
+            const rect = rocket.getBoundingClientRect();
+            
+            for (let i = 0; i < 50; i++) {
+                createParticle(
+                    rect.left + rect.width / 2,
+                    rect.top + rect.height / 2,
+                    Math.random() * 10 - 5,
+                    Math.random() * 10 - 5,
+                    '#00ff88'
+                );
+            }
+        }
+
+        // Создание частиц взрыва
+        function createExplosionParticles() {
+            const rocket = document.getElementById('rocket');
+            const rect = rocket.getBoundingClientRect();
+            
+            for (let i = 0; i < 30; i++) {
+                createParticle(
+                    rect.left + rect.width / 2,
+                    rect.top + rect.height / 2,
+                    Math.random() * 15 - 7.5,
+                    Math.random() * 15 - 7.5,
+                    '#fc466b'
+                );
+            }
+        }
+
+        // Создание отдельной частицы
+        function createParticle(x, y, tx, ty, color) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = x + 'px';
+            particle.style.top = y + 'px';
+            particle.style.background = color;
+            particle.style.width = Math.random() * 8 + 4 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.setProperty('--tx', tx + 'px');
+            particle.style.setProperty('--ty', ty + 'px');
+            
+            document.body.appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 1000);
+        }
+
+        // Запуск игры при загрузке страницы
+        document.addEventListener('DOMContentLoaded', function() {
+            initGame();
+        });
+
+        // Обработка клавиш клавиатуры
+        document.addEventListener('keydown', function(event) {
+            if (event.code === 'Space' && !isLaunched) {
+                event.preventDefault();
+                launchRocket();
+            } else if (event.code === 'KeyB' && isLaunched) {
+                event.preventDefault();
+                boostRocket();
+            } else if (event.code === 'KeyS' && isLaunched) {
+                event.preventDefault();
+                stabilizeRocket();
+            } else if (event.code === 'KeyR') {
+                event.preventDefault();
+                resetGame();
+            }
+        });
+    </script>
+</body>
+</html>

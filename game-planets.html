@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Танюхин Максим ССА-413">
+    <title>Угадай планету - Космические Приключения</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --space-blue: #0a0e29;
+            --deep-space: #050823;
+            --nebula-purple: #6a11cb;
+            --cosmic-pink: #fc466b;
+            --star-yellow: #ffd700;
+            --planet-orange: #ff6b35;
+            --alien-green: #00ff88;
+            --comet-cyan: #00ffff;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: 
+                linear-gradient(to bottom, 
+                    rgba(10, 14, 41, 0.9) 0%,
+                    rgba(10, 14, 41, 0.7) 30%,
+                    rgba(10, 14, 41, 0.4) 70%,
+                    transparent 100%),
+                url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&auto=format&fit=crop&w=2071&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--white);
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        .space-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .space-nav {
+            background: rgba(10, 14, 41, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 15px 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            display: block;
+        }
+
+        .nav-menu a:hover {
+            background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(252, 70, 107, 0.4);
+        }
+
+        .space-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink));
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(252, 70, 107, 0.4);
+            margin: 10px;
+            font-family: inherit;
+        }
+
+        .space-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(252, 70, 107, 0.6);
+            background: linear-gradient(45deg, var(--cosmic-pink), var(--nebula-purple));
+        }
+
+        .space-btn-secondary {
+            background: linear-gradient(45deg, var(--alien-green), var(--comet-cyan));
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .space-btn-secondary:hover {
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.6);
+        }
+
+        .content-section {
+            background: rgba(10, 14, 41, 0.8);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, var(--star-yellow), var(--planet-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-align: center;
+        }
+
+        .game-container {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .planet-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            margin: 20px auto;
+            background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4em;
+            box-shadow: 0 0 30px rgba(106, 17, 203, 0.5);
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .planet-option {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 1.2em;
+            font-weight: 600;
+        }
+
+        .planet-option:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 255, 255, 0.1);
+        }
+
+        .planet-option.correct {
+            background: linear-gradient(45deg, var(--alien-green), var(--comet-cyan));
+            border-color: var(--alien-green);
+        }
+
+        .planet-option.incorrect {
+            background: linear-gradient(45deg, var(--cosmic-pink), #ff4757);
+            border-color: var(--cosmic-pink);
+        }
+
+        .game-stats {
+            display: flex;
+            justify-content: space-around;
+            margin: 30px 0;
+            font-size: 1.2em;
+        }
+
+        .stat {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 15px 25px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .score {
+            color: var(--star-yellow);
+            font-weight: bold;
+        }
+
+        .level {
+            color: var(--comet-cyan);
+            font-weight: bold;
+        }
+
+        .message {
+            font-size: 1.3em;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-left: 4px solid var(--alien-green);
+        }
+
+        .message.error {
+            border-left-color: var(--cosmic-pink);
+            background: rgba(252, 70, 107, 0.1);
+        }
+
+        @media (max-width: 768px) {
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .planet-image {
+                width: 150px;
+                height: 150px;
+                font-size: 3em;
+            }
+            
+            .game-stats {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="space-container">
+        <nav class="space-nav">
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="planets.html">Планеты</a></li>
+                <li><a href="game-planets.html" style="background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink));">Игра: Угадай планету</a></li>
+                <li><a href="game-rocket.html">Игра: Запуск ракеты</a></li>
+            </ul>
+        </nav>
+
+        <section class="content-section">
+            <h1 class="section-title">🎮 УГАДАЙ ПЛАНЕТУ</h1>
+            
+            <div class="game-container">
+                <div class="game-stats">
+                    <div class="stat">Очки: <span class="score" id="score">0</span></div>
+                    <div class="stat">Уровень: <span class="level" id="level">1</span></div>
+                    <div class="stat">Жизни: <span id="lives">❤️❤️❤️</span></div>
+                </div>
+
+                <div id="gameMessage" class="message">
+                    Угадай планету по описанию! Выбери правильный ответ из предложенных вариантов.
+                </div>
+
+                <div class="planet-image" id="planetEmoji">
+                    🌌
+                </div>
+
+                <h3 id="planetDescription" style="margin: 20px 0; font-size: 1.3em; color: var(--comet-cyan);">
+                    Загрузка вопроса...
+                </h3>
+
+                <div class="options-grid" id="optionsGrid">
+                    <!-- Варианты ответов будут здесь -->
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <button class="space-btn space-btn-secondary" onclick="nextQuestion()">Следующий вопрос 🚀</button>
+                    <button class="space-btn" onclick="resetGame()">Начать заново 🔄</button>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- ПОДКЛЮЧЕНИЕ JavaScript файла -->
+    <script src="game-planets.js"></script>
+</body>
+</html>

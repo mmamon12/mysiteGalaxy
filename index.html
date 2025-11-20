@@ -1,0 +1,1491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Танюхин Максим ССА-413">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Космические Приключения - Исследуй Вселенную</title>
+    <style>
+        /* Космические стили */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --space-blue: #0a0e29;
+            --deep-space: #050823;
+            --nebula-purple: #6a11cb;
+            --cosmic-pink: #fc466b;
+            --star-yellow: #ffd700;
+            --planet-orange: #ff6b35;
+            --alien-green: #00ff88;
+            --comet-cyan: #00ffff;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: 
+                linear-gradient(to bottom, 
+                    rgba(10, 14, 41, 0.9) 0%,
+                    rgba(10, 14, 41, 0.7) 30%,
+                    rgba(10, 14, 41, 0.4) 70%,
+                    transparent 100%),
+                url('https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2071&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        /* Звездный фон */
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .star {
+            position: absolute;
+            background: var(--white);
+            border-radius: 50%;
+            animation: twinkle 5s infinite;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; }
+            50% { opacity: 1; }
+        }
+
+        /* Контейнер */
+        .space-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Герой секция */
+        .space-hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero-content {
+            background: rgba(10, 14, 41, 0.85);
+            padding: 60px 40px;
+            border-radius: 30px;
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 
+                0 0 50px rgba(106, 17, 203, 0.5),
+                inset 0 0 50px rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .hero-content::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: rotate(45deg);
+            animation: shine 3s infinite;
+        }
+
+        @keyframes shine {
+            0% { transform: rotate(45deg) translateX(-100%); }
+            100% { transform: rotate(45deg) translateX(100%); }
+        }
+
+        /* Заголовки */
+        .space-title {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 4em;
+            font-weight: 900;
+            background: linear-gradient(45deg, var(--star-yellow), var(--comet-cyan), var(--alien-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 0 0 20px rgba(0, 255, 255, 0.5); }
+            to { text-shadow: 0 0 30px rgba(0, 255, 255, 0.8), 0 0 40px rgba(0, 255, 255, 0.6); }
+        }
+
+        .space-subtitle {
+            font-size: 1.5em;
+            color: var(--comet-cyan);
+            margin-bottom: 40px;
+            font-weight: 300;
+        }
+
+        /* Навигация */
+        .space-nav {
+            background: rgba(10, 14, 41, 0.95);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 50px;
+            padding: 15px 30px;
+            margin: 30px auto;
+            max-width: 900px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .nav-menu li {
+            position: relative;
+        }
+
+        .nav-menu a {
+            color: var(--white);
+            text-decoration: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            position: relative;
+            overflow: hidden;
+            display: block;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .nav-menu a:hover::before {
+            left: 100%;
+        }
+
+        .nav-menu a:hover {
+            background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink));
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(252, 70, 107, 0.4);
+        }
+
+        /* Выпадающее меню */
+        .dropdown-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            background: rgba(10, 14, 41, 0.98);
+            min-width: 200px;
+            border-radius: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+            z-index: 1000;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+        }
+
+        .dropdown-menu li {
+            width: 100%;
+        }
+
+        .dropdown-menu a {
+            border-radius: 0;
+            display: block;
+            padding: 15px 20px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .dropdown-menu a:hover {
+            background: linear-gradient(45deg, var(--alien-green), var(--comet-cyan));
+            transform: none;
+        }
+
+        .nav-menu li:hover .dropdown-menu {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Кнопки */
+        .space-btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink));
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(252, 70, 107, 0.4);
+            margin: 10px;
+            font-family: inherit;
+        }
+
+        .space-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .space-btn:hover::before {
+            left: 100%;
+        }
+
+        .space-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(252, 70, 107, 0.6);
+            background: linear-gradient(45deg, var(--cosmic-pink), var(--nebula-purple));
+        }
+
+        .space-btn-secondary {
+            background: linear-gradient(45deg, var(--alien-green), var(--comet-cyan));
+            box-shadow: 0 5px 15px rgba(0, 255, 136, 0.4);
+        }
+
+        .space-btn-secondary:hover {
+            box-shadow: 0 10px 25px rgba(0, 255, 136, 0.6);
+        }
+
+        .game-btn {
+            background: linear-gradient(45deg, #8e44ad, #9b59b6);
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.4);
+        }
+
+        .game-btn:hover {
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+            box-shadow: 0 10px 25px rgba(142, 68, 173, 0.6);
+        }
+
+        /* Секции контента */
+        .content-section {
+            background: rgba(10, 14, 41, 0.8);
+            border-radius: 25px;
+            padding: 50px;
+            margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-family: 'Arial Black', sans-serif;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, var(--star-yellow), var(--planet-orange));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        /* Карточки */
+        .planet-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .planet-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .planet-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--nebula-purple), var(--cosmic-pink), var(--alien-green));
+        }
+
+        .planet-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .planet-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+
+        .planet-card h3 {
+            color: var(--star-yellow);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .planet-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        /* Игровые карточки */
+        .game-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #8e44ad, #9b59b6, #3498db);
+        }
+
+        .game-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .game-icon {
+            font-size: 4em;
+            margin-bottom: 20px;
+        }
+
+        .game-card h3 {
+            color: var(--star-yellow);
+            margin-bottom: 15px;
+            font-size: 1.5em;
+        }
+
+        .game-card p {
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .game-features {
+            list-style: none;
+            text-align: left;
+            margin: 20px 0;
+        }
+
+        .game-features li {
+            padding: 8px 0;
+            color: var(--comet-cyan);
+        }
+
+        .game-features li::before {
+            content: '✨ ';
+        }
+
+        /* Футер */
+        .space-footer {
+            text-align: center;
+            padding: 40px;
+            margin-top: 80px;
+            background: rgba(5, 8, 35, 0.9);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Стили для кнопки локации */
+        .location-container {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .location-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #8e44ad, #9b59b6);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.4);
+            margin: 10px;
+            font-family: inherit;
+        }
+
+        .location-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .location-btn:hover::before {
+            left: 100%;
+        }
+
+        .location-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(142, 68, 173, 0.6);
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+        }
+
+        .location-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .location-btn:disabled:hover {
+            transform: none;
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.4);
+        }
+
+        .location-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px auto;
+            max-width: 500px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            display: none;
+        }
+
+        .location-info.show {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .location-coordinates {
+            font-family: 'Courier New', monospace;
+            font-size: 1.1em;
+            color: var(--comet-cyan);
+            margin: 10px 0;
+        }
+
+        .location-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .location-detail {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 12px;
+            border-radius: 10px;
+            border-left: 3px solid var(--alien-green);
+        }
+
+        .detail-label {
+            font-size: 0.9em;
+            color: var(--comet-cyan);
+            margin-bottom: 5px;
+        }
+
+        .detail-value {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .location-error {
+            background: rgba(252, 70, 107, 0.1);
+            border: 1px solid var(--cosmic-pink);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px auto;
+            max-width: 500px;
+            color: var(--cosmic-pink);
+            display: none;
+        }
+
+        .location-error.show {
+            display: block;
+            animation: shake 0.5s ease;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-5px); }
+            75% { transform: translateX(5px); }
+        }
+
+        .loading-spinner {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--white);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .satellite-animation {
+            position: relative;
+            height: 60px;
+            margin: 20px 0;
+        }
+
+        .satellite {
+            position: absolute;
+            font-size: 1.5em;
+            animation: orbit 3s linear infinite;
+        }
+
+        @keyframes orbit {
+            0% {
+                transform: rotate(0deg) translateX(40px) rotate(0deg);
+            }
+            100% {
+                transform: rotate(360deg) translateX(40px) rotate(-360deg);
+            }
+        }
+
+        /* Стили для Fetch API секции */
+        .fetch-container {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .fetch-card {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            margin: 30px 0;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .fetch-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--nebula-purple), var(--cosmic-pink), var(--alien-green));
+        }
+
+        .fetch-message {
+            font-size: 1.4em;
+            color: var(--comet-cyan);
+            margin: 20px 0;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            border-left: 4px solid var(--alien-green);
+            min-height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .fetch-message.success {
+            border-left-color: var(--alien-green);
+            background: rgba(0, 255, 136, 0.1);
+        }
+
+        .fetch-message.error {
+            border-left-color: var(--cosmic-pink);
+            background: rgba(252, 70, 107, 0.1);
+            color: var(--cosmic-pink);
+        }
+
+        .fetch-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: linear-gradient(45deg, #8e44ad, #9b59b6);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.4);
+            margin: 10px;
+            font-family: inherit;
+        }
+
+        .fetch-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .fetch-btn:hover::before {
+            left: 100%;
+        }
+
+        .fetch-btn:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 10px 25px rgba(142, 68, 173, 0.6);
+            background: linear-gradient(45deg, #9b59b6, #8e44ad);
+        }
+
+        .fetch-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .fetch-btn:disabled:hover {
+            transform: none;
+            box-shadow: 0 5px 15px rgba(142, 68, 173, 0.4);
+        }
+
+        .fetch-status {
+            display: flex;
+            justify-content: space-around;
+            margin: 20px 0;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .status-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 10px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            min-width: 150px;
+        }
+
+        .status-label {
+            font-size: 0.9em;
+            color: var(--comet-cyan);
+            margin-bottom: 5px;
+        }
+
+        .status-value {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: var(--white);
+        }
+
+        .fetch-info {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .fetch-info h3 {
+            color: var(--star-yellow);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .fetch-info ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .fetch-info li {
+            padding: 8px 0;
+            color: var(--comet-cyan);
+            position: relative;
+            padding-left: 25px;
+        }
+
+        .fetch-info li::before {
+            content: '🚀';
+            position: absolute;
+            left: 0;
+        }
+
+        .pulse-animation {
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .api-demo {
+            background: linear-gradient(45deg, rgba(106, 17, 203, 0.1), rgba(252, 70, 107, 0.1));
+            border-radius: 15px;
+            padding: 25px;
+            margin: 20px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Форма регистрации */
+        .space-form-container {
+            background: rgba(10, 14, 41, 0.9);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 40px;
+            max-width: 500px;
+            margin: 50px auto;
+            box-shadow: 
+                0 0 50px rgba(106, 17, 203, 0.3),
+                inset 0 0 50px rgba(255, 255, 255, 0.05);
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(15px);
+        }
+
+        .space-form-container::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink), var(--alien-green), var(--comet-cyan));
+            z-index: -1;
+            border-radius: 27px;
+            animation: border-glow 3s linear infinite;
+        }
+
+        @keyframes border-glow {
+            0%, 100% { filter: hue-rotate(0deg); }
+            50% { filter: hue-rotate(180deg); }
+        }
+
+        .form-title {
+            text-align: center;
+            font-family: 'Arial Black', sans-serif;
+            font-size: 2.5em;
+            margin-bottom: 30px;
+            background: linear-gradient(45deg, var(--comet-cyan), var(--alien-green));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: var(--comet-cyan);
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 15px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 15px;
+            color: var(--white);
+            font-size: 1em;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--alien-green);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink));
+            color: var(--white);
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2em;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(252, 70, 107, 0.4);
+            font-family: inherit;
+        }
+
+        .register-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            transition: left 0.5s;
+        }
+
+        .register-btn:hover {
+            background: linear-gradient(45deg, var(--cosmic-pink), var(--nebula-purple));
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(252, 70, 107, 0.6);
+        }
+
+        .register-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .space-title {
+                font-size: 2.5em;
+            }
+            
+            .space-subtitle {
+                font-size: 1.2em;
+            }
+            
+            .nav-menu {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .planet-cards,
+            .game-cards {
+                grid-template-columns: 1fr;
+            }
+            
+            .space-form-container {
+                margin: 20px;
+                padding: 30px 20px;
+            }
+            
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-content {
+                padding: 40px 20px;
+                margin: 20px;
+            }
+            
+            .content-section {
+                padding: 30px 20px;
+                margin: 20px 0;
+            }
+            
+            .location-details,
+            .fetch-status {
+                grid-template-columns: 1fr;
+                flex-direction: column;
+            }
+            
+            .location-btn,
+            .fetch-btn {
+                padding: 12px 25px;
+                font-size: 1em;
+            }
+            
+            .fetch-card {
+                padding: 30px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Звездный фон -->
+    <div class="stars" id="stars"></div>
+    
+    <div class="space-container">
+        <!-- Навигация -->
+        <nav class="space-nav">
+            <ul class="nav-menu">
+                <li><a href="#home">Главная</a></li>
+                <li><a href="#about">О космосе</a></li>
+                <li>
+                    <a href="#games">Игры ▾</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="game-planets.html">Угадай планету</a></li>
+                        <li><a href="game-rocket.html">Запуск ракеты</a></li>
+                    </ul>
+                </li>
+                <li><a href="#fetch">Fetch API</a></li>
+                <li><a href="#location">Моя локация</a></li>
+                <li><a href="color-changer.html">Генератор цветов</a></li>
+                <li><a href="#registration">Регистрация</a></li>
+            </ul>
+        </nav>
+
+        <!-- Герой секция -->
+        <section class="space-hero" id="home">
+            <div class="hero-content">
+                <h1 class="space-title">КОСМИЧЕСКИЕ ПРИКЛЮЧЕНИЯ</h1>
+                <p class="space-subtitle">Исследуйте бескрайние просторы Вселенной вместе с нами</p>
+                
+                <div class="hero-buttons">
+                    <a href="#registration" class="space-btn">Начать Путешествие</a>
+                    <a href="#games" class="space-btn space-btn-secondary">Играть в игры</a>
+                    <a href="#fetch" class="space-btn game-btn">Fetch API</a>
+                    <a href="#location" class="space-btn" style="background: linear-gradient(45deg, var(--alien-green), var(--comet-cyan));">Моя локация</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- О космосе -->
+        <section class="content-section" id="about">
+            <h2 class="section-title">ТАЙНЫ ВСЕЛЕННОЙ</h2>
+            <div class="planet-cards">
+                <div class="planet-card">
+                    <div class="planet-icon">🌌</div>
+                    <h3>Галактики</h3>
+                    <p>Миллиарды звездных систем, каждая со своей уникальной историей и загадками. От нашего Млечного Пути до далеких туманностей.</p>
+                </div>
+                <div class="planet-card">
+                    <div class="planet-icon">🪐</div>
+                    <h3>Планеты</h3>
+                    <p>От газовых гигантов до каменистых миров, потенциально обитаемых. Исследуйте разнообразие космических тел.</p>
+                </div>
+                <div class="planet-card">
+                    <div class="planet-icon">☄️</div>
+                    <h3>Кометы и Астероиды</h3>
+                    <p>Древние странники космоса, несущие секреты формирования Солнечной системы и возможные ключи к жизни.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция Fetch API -->
+        <section class="content-section" id="fetch">
+            <h2 class="section-title">📡 FETCH API ДЕМОНСТРАЦИЯ</h2>
+            
+            <div class="fetch-container">
+                <div class="fetch-card">
+                    <h3 style="color: var(--comet-cyan); margin-bottom: 20px;">Загрузка данных из космического архива</h3>
+                    
+                    <div class="fetch-status">
+                        <div class="status-item">
+                            <div class="status-label">Статус запроса</div>
+                            <div class="status-value" id="requestStatus">Готов к работе</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-label">HTTP Статус</div>
+                            <div class="status-value" id="httpStatus">-</div>
+                        </div>
+                        <div class="status-item">
+                            <div class="status-label">Время ответа</div>
+                            <div class="status-value" id="responseTime">- мс</div>
+                        </div>
+                    </div>
+
+                    <div class="fetch-message" id="fetchMessage">
+                        🚀 Нажмите кнопку для загрузки секретного сообщения из космического архива
+                    </div>
+
+                    <div class="api-demo">
+                        <div style="margin: 20px 0;">
+                            <button class="fetch-btn" onclick="fetchSecretMessage()" id="fetchBtn">
+                                📥 Загрузить сообщение
+                            </button>
+                            <button class="fetch-btn" onclick="fetchWithSimulatedError()" style="background: linear-gradient(45deg, var(--cosmic-pink), #ff4757);">
+                                🚨 Тест ошибки
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="fetch-info">
+                        <h3>🌐 Технология Fetch API</h3>
+                        <ul>
+                            <li><strong>Современный подход</strong> - замена устаревшего XMLHttpRequest</li>
+                            <li><strong>Promise-based</strong> - удобная работа с асинхронными операциями</li>
+                            <li><strong>Простота использования</strong> - понятный синтаксис и методы</li>
+                            <li><strong>Гибкость</strong> - поддержка различных типов данных и методов HTTP</li>
+                            <li><strong>Безопасность</strong> - встроенная обработка CORS и ошибок</li>
+                        </ul>
+                    </div>
+
+                    <div style="margin-top: 20px; color: var(--comet-cyan); font-size: 0.9em;">
+                        💡 <strong>Совет:</strong> Fetch API идеально подходит для загрузки данных с серверов, 
+                        работы с REST API и динамического обновления контента на странице
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Игры -->
+        <section class="content-section" id="games">
+            <h2 class="section-title">КОСМИЧЕСКИЕ ИГРЫ</h2>
+            <p style="text-align: center; font-size: 1.2em; margin-bottom: 40px; color: var(--comet-cyan);">
+                Проверь свои знания и навыки в увлекательных космических играх!
+            </p>
+            
+            <div class="game-cards">
+                <div class="game-card">
+                    <div class="game-icon">🎮</div>
+                    <h3>Угадай планету</h3>
+                    <p>Проверь свои знания о планетах Солнечной системы! Угадывай планеты по описанию и интересным фактам.</p>
+                    <ul class="game-features">
+                        <li>Увлекательная викторина</li>
+                        <li>Интересные факты о планетах</li>
+                        <li>Система очков и уровней</li>
+                        <li>Развивающая игра</li>
+                    </ul>
+                    <a href="game-planets.html" class="space-btn game-btn" style="width: 100%;">Играть сейчас 🚀</a>
+                </div>
+
+                <div class="game-card">
+                    <div class="game-icon">🚀</div>
+                    <h3>Запуск ракеты</h3>
+                    <p>Стань космическим инженером! Управляй запуском ракеты, следи за топливом и достигай орбиты.</p>
+                    <ul class="game-features">
+                        <li>Реалистичная физика полета</li>
+                        <li>Управление топливом</li>
+                        <li>Разные уровни сложности</li>
+                        <li>Захватывающий геймплей</li>
+                    </ul>
+                    <a href="game-rocket.html" class="space-btn game-btn" style="width: 100%;">Запустить ракету 🚀</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Секция локации -->
+        <section class="content-section" id="location">
+            <h2 class="section-title">🌍 МОЯ КОСМИЧЕСКАЯ ЛОКАЦИЯ</h2>
+            
+            <div class="location-container">
+                <div class="satellite-animation">
+                    <div class="satellite">🛰️</div>
+                </div>
+                
+                <button class="location-btn" onclick="getLocation()" id="locationBtn">
+                    <span>📍 Определить мои координаты</span>
+                </button>
+
+                <div class="location-info" id="locationInfo">
+                    <h3 style="color: var(--star-yellow); margin-bottom: 15px;">🚀 Ваши космические координаты</h3>
+                    <div class="location-coordinates" id="coordinates">
+                        Широта: <span id="latitude">-</span>°<br>
+                        Долгота: <span id="longitude">-</span>°
+                    </div>
+                    
+                    <div class="location-details">
+                        <div class="location-detail">
+                            <div class="detail-label">Точность</div>
+                            <div class="detail-value" id="accuracy">- метров</div>
+                        </div>
+                        <div class="location-detail">
+                            <div class="detail-label">Высота</div>
+                            <div class="detail-value" id="altitude">- метров</div>
+                        </div>
+                        <div class="location-detail">
+                            <div class="detail-label">Скорость</div>
+                            <div class="detail-value" id="speed">- м/с</div>
+                        </div>
+                        <div class="location-detail">
+                            <div class="detail-label">Время</div>
+                            <div class="detail-value" id="timestamp">-</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 15px; font-size: 0.9em; color: var(--comet-cyan);">
+                        📍 Эти координаты определяют ваше положение на планете Земля в космическом пространстве
+                    </div>
+                </div>
+
+                <div class="location-error" id="locationError">
+                    <h4 style="margin-bottom: 10px;">❌ Не удалось определить локацию</h4>
+                    <p id="errorMessage">Пожалуйста, разрешите доступ к геолокации в вашем браузере</p>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 30px;">
+                <p style="color: var(--comet-cyan); font-size: 1.1em;">
+                    🌟 Узнайте свои точные координаты на нашей планете с помощью космических технологий!
+                </p>
+            </div>
+        </section>
+
+        <!-- Форма регистрации -->
+        <section class="content-section" id="registration">
+            <h2 class="section-title">СТАНЬ КОСМОНАВТОМ</h2>
+            <div class="space-form-container">
+                <h3 class="form-title">РЕГИСТРАЦИЯ</h3>
+                <form>
+                    <div class="form-group">
+                        <label for="username">Имя космонавта:</label>
+                        <input type="text" id="username" name="username" placeholder="Введите ваше имя" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Космическая почта:</label>
+                        <input type="email" id="email" name="email" placeholder="your@email.space" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="password">Пароль запуска:</label>
+                        <input type="password" id="password" name="password" placeholder="Создайте надежный пароль" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="mission">Выберите миссию:</label>
+                        <select id="mission" name="mission">
+                            <option value="mars">🚀 Марсианская экспедиция</option>
+                            <option value="jupiter">🪐 Исследование Юпитера</option>
+                            <option value="deep">🌌 Глубокий космос</option>
+                            <option value="station">🛰️ Космическая станция</option>
+                        </select>
+                    </div>
+                    <button type="submit" class="register-btn">СТАРТОВАТЬ РЕГИСТРАЦИЮ</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- Футер -->
+    <footer class="space-footer">
+        <p>© 2024 Космические Приключения. Все права защищены Вселенной ✨</p>
+        <p style="margin-top: 10px; opacity: 0.7;">Исследуй неизведанное вместе с нами!</p>
+    </footer>
+
+    <script>
+        // Создание звездного фона
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            const starsCount = 150;
+            
+            for (let i = 0; i < starsCount; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                
+                const size = Math.random() * 3 + 1;
+                const posX = Math.random() * 100;
+                const posY = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = 3 + Math.random() * 4;
+                
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.left = `${posX}%`;
+                star.style.top = `${posY}%`;
+                star.style.animationDelay = `${delay}s`;
+                star.style.animationDuration = `${duration}s`;
+                
+                starsContainer.appendChild(star);
+            }
+        }
+        
+        createStars();
+
+        // Плавная прокрутка для якорей
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Обработка формы регистрации
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('🎉 Регистрация успешно завершена! Добро пожаловать в команду космонавтов! 🚀');
+            this.reset();
+        });
+
+        // Функция для получения локации
+        function getLocation() {
+            const locationBtn = document.getElementById('locationBtn');
+            const locationInfo = document.getElementById('locationInfo');
+            const locationError = document.getElementById('locationError');
+            
+            // Показываем индикатор загрузки
+            locationBtn.innerHTML = '<div class="loading-spinner"></div><span>Сканирование спутников...</span>';
+            locationBtn.disabled = true;
+            
+            // Скрываем предыдущие результаты
+            locationInfo.classList.remove('show');
+            locationError.classList.remove('show');
+
+            // Проверяем поддержку геолокации
+            if (!navigator.geolocation) {
+                showLocationError('Ваш браузер не поддерживает геолокацию');
+                return;
+            }
+
+            // Запрашиваем текущую позицию
+            navigator.geolocation.getCurrentPosition(
+                // Успешное получение позиции
+                function(position) {
+                    const latitude = position.coords.latitude;
+                    const longitude = position.coords.longitude;
+                    const accuracy = position.coords.accuracy;
+                    const altitude = position.coords.altitude;
+                    const speed = position.coords.speed;
+                    
+                    // Обновляем информацию на странице
+                    document.getElementById('latitude').textContent = latitude.toFixed(6);
+                    document.getElementById('longitude').textContent = longitude.toFixed(6);
+                    document.getElementById('accuracy').textContent = Math.round(accuracy) + ' метров';
+                    document.getElementById('altitude').textContent = altitude ? Math.round(altitude) + ' метров' : 'Не доступно';
+                    document.getElementById('speed').textContent = speed ? (speed * 3.6).toFixed(1) + ' км/ч' : 'Не доступно';
+                    document.getElementById('timestamp').textContent = new Date(position.timestamp).toLocaleString();
+                    
+                    // Показываем информацию
+                    locationInfo.classList.add('show');
+                    
+                    // Восстанавливаем кнопку
+                    resetLocationButton();
+                },
+                // Ошибка при получении позиции
+                function(error) {
+                    let errorMessage = 'Не удалось определить ваше местоположение';
+                    
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage = 'Доступ к геолокации запрещен. Разрешите доступ в настройках браузера.';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage = 'Информация о местоположении недоступна.';
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage = 'Время ожидания определения местоположения истекло.';
+                            break;
+                        default:
+                            errorMessage = 'Произошла неизвестная ошибка.';
+                            break;
+                    }
+                    
+                    showLocationError(errorMessage);
+                },
+                // Опции для геолокации
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 60000
+                }
+            );
+        }
+
+        // Функция показа ошибки локации
+        function showLocationError(message) {
+            const locationError = document.getElementById('locationError');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            errorMessage.textContent = message;
+            locationError.classList.add('show');
+            resetLocationButton();
+        }
+
+        // Функция сброса кнопки локации
+        function resetLocationButton() {
+            const locationBtn = document.getElementById('locationBtn');
+            locationBtn.innerHTML = '<span>📍 Определить мои координаты</span>';
+            locationBtn.disabled = false;
+        }
+
+        // Функции для Fetch API
+        async function fetchSecretMessage() {
+            const fetchBtn = document.getElementById('fetchBtn');
+            const fetchMessage = document.getElementById('fetchMessage');
+            const requestStatus = document.getElementById('requestStatus');
+            const httpStatus = document.getElementById('httpStatus');
+            const responseTime = document.getElementById('responseTime');
+
+            // Сброс состояний
+            fetchMessage.className = 'fetch-message';
+            fetchMessage.textContent = '📡 Связь с космическим архивом...';
+            requestStatus.textContent = 'Выполняется запрос...';
+            requestStatus.style.color = 'var(--star-yellow)';
+            httpStatus.textContent = '-';
+            responseTime.textContent = '- мс';
+            
+            // Блокируем кнопку
+            fetchBtn.innerHTML = '<div class="loading-spinner"></div><span>Загрузка...</span>';
+            fetchBtn.disabled = true;
+
+            const startTime = performance.now();
+
+            try {
+                // Выполняем Fetch запрос к файлу
+                const response = await fetch('fetch_api');
+                const endTime = performance.now();
+                const duration = Math.round(endTime - startTime);
+
+                // Обновляем статус HTTP
+                httpStatus.textContent = response.status + ' ' + response.statusText;
+                responseTime.textContent = duration + ' мс';
+
+                if (!response.ok) {
+                    throw new Error(`Ошибка архива! Статус: ${response.status}`);
+                }
+
+                // Читаем текст ответа
+                const text = await response.text();
+                
+                // Обновляем интерфейс
+                fetchMessage.textContent = text;
+                fetchMessage.classList.add('success', 'pulse-animation');
+                requestStatus.textContent = 'Данные получены!';
+                requestStatus.style.color = 'var(--alien-green)';
+
+                // Убираем анимацию через 2 секунды
+                setTimeout(() => {
+                    fetchMessage.classList.remove('pulse-animation');
+                }, 2000);
+
+            } catch (error) {
+                const endTime = performance.now();
+                const duration = Math.round(endTime - startTime);
+                responseTime.textContent = duration + ' мс';
+                
+                // Показываем ошибку
+                fetchMessage.textContent = '❌ Ошибка связи с архивом: ' + error.message;
+                fetchMessage.classList.add('error');
+                requestStatus.textContent = 'Сбой связи!';
+                requestStatus.style.color = 'var(--cosmic-pink)';
+                httpStatus.textContent = 'Error';
+
+            } finally {
+                // Восстанавливаем кнопку
+                fetchBtn.innerHTML = '📥 Загрузить сообщение';
+                fetchBtn.disabled = false;
+            }
+        }
+
+        // Функция для тестирования ошибки Fetch
+        async function fetchWithSimulatedError() {
+            const fetchMessage = document.getElementById('fetchMessage');
+            const requestStatus = document.getElementById('requestStatus');
+            const httpStatus = document.getElementById('httpStatus');
+            const responseTime = document.getElementById('responseTime');
+
+            // Сброс состояний
+            fetchMessage.className = 'fetch-message';
+            fetchMessage.textContent = '🧪 Тестирование системы обработки ошибок...';
+            requestStatus.textContent = 'Тест ошибки...';
+            requestStatus.style.color = 'var(--cosmic-pink)';
+            httpStatus.textContent = '-';
+            responseTime.textContent = '- мс';
+
+            const startTime = performance.now();
+
+            try {
+                // Пытаемся загрузить несуществующий файл для демонстрации ошибки
+                const response = await fetch('non_existent_archive.txt');
+                const endTime = performance.now();
+                const duration = Math.round(endTime - startTime);
+
+                httpStatus.textContent = response.status + ' ' + response.statusText;
+                responseTime.textContent = duration + ' мс';
+
+                if (!response.ok) {
+                    throw new Error(`Архив не найден! Статус: ${response.status}`);
+                }
+
+            } catch (error) {
+                const endTime = performance.now();
+                const duration = Math.round(endTime - startTime);
+                responseTime.textContent = duration + ' мс';
+                
+                fetchMessage.textContent = '❌ Тест завершен: ' + error.message;
+                fetchMessage.classList.add('error');
+                requestStatus.textContent = 'Ошибка обработана!';
+                requestStatus.style.color = 'var(--cosmic-pink)';
+                httpStatus.textContent = '404';
+            }
+        }
+
+        // Автоматическая загрузка сообщения при открытии страницы (опционально)
+        document.addEventListener('DOMContentLoaded', function() {
+            // Можно раскомментировать для автоматической загрузки
+            // setTimeout(fetchSecretMessage, 2000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="author" content="Танюхин Максим ССА-413">
+    <title>Планеты Солнечной системы - Космические Приключения</title>
+    <style>
+        /* Космические стили для внутренней страницы */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --space-blue: #0a0e29;
+            --deep-space: #050823;
+            --nebula-purple: #6a11cb;
+            --cosmic-pink: #fc466b;
+            --star-yellow: #ffd700;
+            --planet-orange: #ff6b35;
+            --alien-green: #00ff88;
+            --comet-cyan: #00ffff;
+            --white: #ffffff;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: 
+                linear-gradient(to bottom, 
+                    rgba(10, 14, 41, 0.9) 0%,
+                    rgba(10, 14, 41, 0.7) 30%,
+                    rgba(10, 14, 41, 0.4) 70%,
+                    transparent 100%),
+                url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2111&q=80') no-repeat center center fixed;
+            background-size: cover;
+            color: var(--white);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            line-height: 1.6;
+        }
+
+        /* Остальные стили такие же как в index.html */
+        .stars { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -1; }
+        .star { position: absolute; background: var(--white); border-radius: 50%; animation: twinkle 5s infinite; }
+        
+        .space-container { max-width: 1400px; margin: 0 auto; padding: 30px; position: relative; z-index: 1; }
+        .space-hero { min-height: 80vh; display: flex; align-items: center; justify-content: center; text-align: center; }
+        
+        .hero-content {
+            background: rgba(10, 14, 41, 0.85); padding: 60px 40px; border-radius: 30px; border: 2px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 0 50px rgba(106, 17, 203, 0.5), inset 0 0 50px rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px); position: relative; overflow: hidden;
+        }
+
+        .space-title {
+            font-family: 'Arial Black', sans-serif; font-size: 3.5em; font-weight: 900;
+            background: linear-gradient(45deg, var(--star-yellow), var(--comet-cyan), var(--alien-green));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+            text-shadow: 0 0 30px rgba(0, 255, 255, 0.5); margin-bottom: 20px;
+        }
+
+        .space-nav {
+            background: rgba(10, 14, 41, 0.95); border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 50px;
+            padding: 15px 30px; margin: 30px auto; max-width: 900px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            backdrop-filter: blur(15px);
+        }
+
+        .nav-menu { list-style: none; display: flex; justify-content: center; gap: 20px; }
+        .nav-menu li { position: relative; }
+        .nav-menu a {
+            color: var(--white); text-decoration: none; padding: 12px 25px; border-radius: 25px; transition: all 0.3s ease;
+            font-weight: 600; position: relative; overflow: hidden; display: block;
+        }
+
+        .nav-menu a:hover { background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink)); transform: translateY(-2px); }
+
+        .space-btn {
+            display: inline-block; padding: 15px 40px; background: linear-gradient(45deg, var(--nebula-purple), var(--cosmic-pink));
+            color: var(--white); text-decoration: none; border-radius: 50px; font-weight: 700; font-size: 1.1em; border: none;
+            cursor: pointer; transition: all 0.3s ease; position: relative; overflow: hidden;
+            box-shadow: 0 5px 15px rgba(252, 70, 107, 0.4); margin: 10px; font-family: inherit;
+        }
+
+        .space-btn:hover { transform: translateY(-3px) scale(1.05); box-shadow: 0 10px 25px rgba(252, 70, 107, 0.6); }
+
+        .content-section {
+            background: rgba(10, 14, 41, 0.8); border-radius: 25px; padding: 50px; margin: 40px 0;
+            border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3); backdrop-filter: blur(10px);
+        }
+
+        .section-title {
+            font-family: 'Arial Black', sans-serif; font-size: 2.5em; margin-bottom: 30px;
+            background: linear-gradient(45deg, var(--star-yellow), var(--planet-orange));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+        }
+
+        .planet-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin: 40px 0; }
+
+        .planet-card {
+            background: rgba(255, 255, 255, 0.1); border-radius: 20px; padding: 30px; text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.2); transition: all 0.3s ease; position: relative; overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .planet-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4); }
+
+        .planet-icon { font-size: 3em; margin-bottom: 20px; }
+        .planet-card h3 { color: var(--star-yellow); margin-bottom: 15px; font-size: 1.5em; }
+
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; } 50% { opacity: 1; } }
+
+        @media (max-width: 768px) {
+            .space-title { font-size: 2.5em; }
+            .nav-menu { flex-direction: column; gap: 10px; }
+            .planet-cards { grid-template-columns: 1fr; }
+            .hero-content { padding: 40px 20px; margin: 20px; }
+            .content-section { padding: 30px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars" id="stars"></div>
+    
+    <div class="space-container">
+        <nav class="space-nav">
+            <ul class="nav-menu">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="index.html#about">О космосе</a></li>
+                <li><a href="planets.html">Планеты</a></li>
+                <li><a href="index.html#registration">Регистрация</a></li>
+            </ul>
+        </nav>
+
+        <section class="space-hero">
+            <div class="hero-content">
+                <h1 class="space-title">ПЛАНЕТЫ СОЛНЕЧНОЙ СИСТЕМЫ</h1>
+                <p class="space-subtitle">8 удивительных миров, вращающихся вокруг нашей звезды</p>
+                <a href="index.html" class="space-btn">← Назад к звездам</a>
+            </div>
+        </section>
+
+        <section class="content-section">
+            <h2 class="section-title">ИССЛЕДУЙТЕ МИРЫ НАШЕЙ СИСТЕМЫ</h2>
+            <div class="planet-cards">
+                <div class="planet-card">
+                    <div class="planet-icon">🪐</div>
+                    <h3>Юпитер</h3>
+                    <p>Газовый гигант с Большим красным пятном - штормом, бушующим сотни лет. Самая большая планета системы.</p>
+                    <button class="space-btn" style="margin-top: 15px;">Исследовать</button>
+                </div>
+                <div class="planet-card">
+                    <div class="planet-icon">🪐</div>
+                    <h3
